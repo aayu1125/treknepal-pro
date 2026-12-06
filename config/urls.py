@@ -9,7 +9,7 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from blog.views import CategoryViewSet, CommentViewSet, PostViewSet
-from treks.views import ReviewViewSet, TrekViewSet
+from treks.views import ReviewViewSet, TrekViewSet, WishlistViewSet
 
 router = DefaultRouter()
 router.register("treks", TrekViewSet, basename="trek")
@@ -17,8 +17,9 @@ router.register("reviews", ReviewViewSet, basename="review")
 router.register("posts", PostViewSet, basename="post")
 router.register("categories", CategoryViewSet, basename="category")
 router.register("comments", CommentViewSet, basename="comment")
+router.register("wishlist", WishlistViewSet, basename="wishlist")
 
-# Swagger / ReDoc documentation
+
 schema_view = get_schema_view(
     openapi.Info(
         title="TrekNepal API",
@@ -41,7 +42,7 @@ urlpatterns = [
     path("", include("pages.urls")),
 ]
 
-# Serve uploaded files locally. In production they live on Cloudinary.
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

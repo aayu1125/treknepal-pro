@@ -144,7 +144,30 @@
     } catch (e) { showError(related, e.message); }
   }
 
+  /* ---------- wishlist button ---------- */
+  async function showWishlistButton() {
+    const box = document.getElementById("wishlist-box");
+    if (!session.loggedIn) {
+      box.innerHTML = `<a class="btn btn-outline-dark btn-sm" href="${loginUrl()}"><i class="bi bi-heart me-1"></i>Log in to save this trek</a>`;
+      return;
+    }
+    try {
+      const items = await api("/wishlist/");
+      const saved = items.find((w) => w.trek === slug);
+      box.innerHTML = `<button class="btn btn-sm ${saved ? "btn-flag" : "btn-outline-dark"}" id="wishlist-btn">
+        <i class="bi ${saved ? "bi-heart-fill" : "bi-heart"} me-1"></i>${saved ? "Saved (click to remove)" : "Save to wishlist"}</button>`;
+      document.getElementById("wishlist-btn").addEventListener("click", async () => {
+        try {
+          if (saved) await api("/wishlist/" + saved.id + "/", { method: "DELETE" });
+          else await api("/wishlist/", { method: "POST", body: { trek: slug } });
+          showWishlistButton();
+        } catch (e) { showError(box, e.message); }
+      });
+    } catch (e) { showError(box, e.message); }
+  }
+
   loadTrek();
+  showWishlistButton();
   showForm();
   loadReviews();
   loadRelated();

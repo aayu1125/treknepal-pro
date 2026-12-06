@@ -117,3 +117,30 @@ It adds sample treks, posts and reviews so the site is not empty.
 
 **How do you test it?**
 `python manage.py test` runs automatic tests for filters, permissions, ratings, comments and login.
+
+## 10. The extra features
+
+| Feature | How it works |
+| --- | --- |
+| About page | A function view renders `about.html` |
+| Contact page | A `ModelForm` (`pages/forms.py`) in a function view saves a `ContactMessage`. `{% csrf_token %}` protects the form |
+| FAQ page | The view sends `FAQ.objects.all()` to the template, shown as a Bootstrap accordion |
+| Itinerary and gallery | `TrekDay` and `TrekPhoto` have a ForeignKey to `Trek`. The template loops over `trek.days.all` and `trek.photos.all` |
+| Cost and packing list | Two new fields on `Trek`. `packing_items()` splits the text into lines |
+| Wishlist | `WishlistViewSet` (a ModelViewSet) with `IsAuthenticated`. `get_queryset` returns only your own items. `wishlist.js` calls it with `fetch` |
+| Navbar and footer | Separate files, `nav.html` and `footer.html`, added with `{% include %}` |
+
+**Why does the Contact page not use the API?** It is a normal Django form, the same way as in the Hospital class project.
+
+**Why does the wishlist use the API?** The website login uses a JWT token in the browser, so the wishlist sends that token to the API.
+
+## 11. Header, menu and effects
+
+| Part | How it works |
+| --- | --- |
+| Top bar | Plain HTML in `nav.html`. WhatsApp and TikTok are `<span>` tags, so they do not link anywhere |
+| Trekking menu | `pages/context_processors.py` sends all treks to every template. `{% regroup %}` groups them by region. CSS `:hover` opens the menu and `nav.js` switches the region |
+| Typing heading | `typing.js` uses `setTimeout` to add and remove one letter at a time |
+| Blinking dot and cursor | CSS `@keyframes` |
+| Cards moving up | CSS `transition` and `transform` on `:hover` |
+| About Us numbers | The view uses `Count`, `Max` and `Min` with `aggregate` |

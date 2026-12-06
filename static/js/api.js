@@ -190,14 +190,15 @@ function renderAuthNav() {
   const box = document.getElementById("auth-nav");
   if (!box) return;
   if (session.loggedIn) {
-    box.innerHTML = `<span class="nav-user"><i class="bi bi-person-circle me-1"></i>${esc(session.username)}</span>
-      <button class="btn btn-sm btn-outline-light" id="logout-btn">Log out</button>`;
+    box.innerHTML = `<a class="btn btn-sm btn-outline-dark" href="/wishlist/" title="Wishlist" aria-label="Wishlist"><i class="bi bi-heart"></i></a>
+      <span class="nav-user"><i class="bi bi-person-circle me-1"></i>${esc(session.username)}</span>
+      <button class="btn btn-sm btn-outline-dark" id="logout-btn">Log out</button>`;
     document.getElementById("logout-btn").addEventListener("click", () => {
       session.clear();
       location.reload();
     });
   } else {
-    box.innerHTML = `<a class="btn btn-sm btn-outline-light" href="${loginUrl()}">Log in</a>`;
+    box.innerHTML = `<a class="btn btn-sm btn-outline-dark" href="${loginUrl()}">Log in</a>`;
   }
 }
 document.addEventListener("DOMContentLoaded", renderAuthNav);

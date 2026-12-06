@@ -24,7 +24,7 @@ CSRF_TRUSTED_ORIGINS = [
 CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL", "")
 
 INSTALLED_APPS = [
-    "jazzmin",  # admin theme (must come before django.contrib.admin)
+    "jazzmin",  
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -33,8 +33,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "django_filters",
-    "drf_yasg",  # Swagger docs
-    "django_ckeditor_5",  # rich text editor for blog posts
+    "drf_yasg",  
+    "django_ckeditor_5", 
     "corsheaders",
     "treks",
     "blog",
@@ -71,6 +71,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "pages.context_processors.menu_treks",
             ],
         },
     },
@@ -123,7 +124,7 @@ STORAGES = {
     },
 }
 
-# --- Django REST Framework ---------------------------------------------------
+#  Django REST Framework 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
@@ -151,7 +152,7 @@ REST_FRAMEWORK = {
 # Login tokens last 8 hours so visitors are not logged out while browsing.
 SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(hours=8)}
 
-# --- Swagger docs (drf-yasg) at /swagger/ ---------------------------------------
+# --- Swagger docs (drf-yasg) at /swagger/ 
 SWAGGER_SETTINGS = {
     "USE_SESSION_AUTH": True,
     "LOGIN_URL": "rest_framework:login",
@@ -162,8 +163,8 @@ SWAGGER_SETTINGS = {
     },
 }
 
-# --- Rich text editor (CKEditor 5) for blog post content -------------------------
-CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"  # only staff can upload images
+
+CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff" 
 CKEDITOR_5_CONFIGS = {
     "default": {
         "toolbar": {
@@ -193,7 +194,7 @@ CKEDITOR_5_CONFIGS = {
     },
 }
 
-# --- Jazzmin admin theme ---------------------------------------------------------
+# Jazzmin admin theme 
 JAZZMIN_SETTINGS = {
     "site_title": "TrekNepal Admin",
     "site_header": "TrekNepal",
@@ -210,6 +211,11 @@ JAZZMIN_SETTINGS = {
         "auth.Group": "fas fa-users",
         "treks.Trek": "fas fa-mountain",
         "treks.Review": "fas fa-star",
+        "treks.TrekDay": "fas fa-route",
+        "treks.TrekPhoto": "fas fa-image",
+        "treks.Wishlist": "fas fa-heart",
+        "pages.ContactMessage": "fas fa-envelope",
+        "pages.FAQ": "fas fa-question-circle",
         "blog.Category": "fas fa-tags",
         "blog.Post": "fas fa-newspaper",
         "blog.Comment": "fas fa-comments",
@@ -223,7 +229,7 @@ CORS_ALLOWED_ORIGINS = [
     o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()
 ]
 
-# YouTube videos need the site address in the Referer header. Django hides it by default.
+
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 # --- Production security (applied when DEBUG=False) ---------------------------

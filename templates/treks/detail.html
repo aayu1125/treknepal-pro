@@ -13,7 +13,56 @@
 
     <div id="trek-banner" class="mb-4"></div>
 
+    <div id="wishlist-box" class="mb-3"></div>
+
     <div id="trek-detail"></div>
+
+    {% if trek.price_usd or trek.packing_list %}
+    <div class="row g-4 mt-1">
+      {% if trek.price_usd %}
+      <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm">
+        <h2 class="h5">Estimated cost</h2>
+        <p class="display-6 mb-1">US${{ trek.price_usd }}</p>
+        <p class="text-muted small mb-0">Sample estimate per person. Check current prices before you book.</p>
+      </div></div>
+      {% endif %}
+      {% if trek.packing_list %}
+      <div class="col-md-8"><div class="card card-body h-100 border-0 shadow-sm">
+        <h2 class="h5">Packing list</h2>
+        <ul class="row row-cols-1 row-cols-sm-2 mb-0">
+          {% for item in trek.packing_items %}<li class="col">{{ item }}</li>{% endfor %}
+        </ul>
+      </div></div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% with days=trek.days.all %}
+    {% if days %}
+    <h2 class="h4 mt-5">Day-by-day itinerary</h2>
+    <p class="text-muted small">A sample plan. Real routes and walking times can differ.</p>
+    <ol class="list-group">
+      {% for day in days %}
+      <li class="list-group-item"><span class="badge text-bg-dark me-2">Day {{ day.day_number }}</span><strong>{{ day.title }}</strong>
+        {% if day.description %}<div class="text-muted small mt-1">{{ day.description }}</div>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {% endwith %}
+
+    {% with photos=trek.photos.all %}
+    {% if photos %}
+    <h2 class="h4 mt-5">Photo gallery</h2>
+    <div class="row g-3">
+      {% for photo in photos %}
+      <div class="col-6 col-md-4"><figure class="mb-0">
+        <a href="{{ photo.image.url }}" target="_blank" rel="noopener"><img class="gallery-photo" src="{{ photo.image.url }}" alt="{{ photo.caption|default:trek.name }}" loading="lazy"></a>
+        <figcaption class="small text-muted">{{ photo.caption }}</figcaption>
+      </figure></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
 
     <div class="row g-4 g-lg-5 mt-1">
       <div class="col-lg-7">

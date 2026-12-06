@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My wishlist | TrekNepal{% endblock %}
+{% block description %}The treks you saved for later.{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="h2 mb-3">My wishlist</h1>
+  <div id="wishlist"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/wishlist.js' %}"></script>{% endblock %}

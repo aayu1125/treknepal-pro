@@ -5,7 +5,10 @@
   <div class="container">
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-7">
-        <h1>Find your next trek in Nepal</h1>
+        <p class="welcome"><span class="dot"></span>Welcome to TrekNepal</p>
+        <h1 aria-label="Find your next trek in Nepal">
+          <span aria-hidden="true">Find your next trek in <span class="typed-line"><span id="typed">Nepal</span><span class="cursor"></span></span></span>
+        </h1>
         <p class="lead">From a four-day walk to a high mountain pass. Read honest ratings from hikers and plan with trail notes.</p>
         <form action="{% url 'trek-list' %}" method="get" class="hero-search" role="search">
           <div class="input-group input-group-lg">
@@ -28,6 +31,20 @@
       <div class="col-4"><div class="stat-number" id="stat-regions">-</div><div class="text-muted">Regions</div></div>
       <div class="col-4"><div class="stat-number" id="stat-posts">-</div><div class="text-muted">Blog posts</div></div>
     </div>
+  </div>
+</section>
+
+<section class="container section pb-0">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm">
+      <h2 class="h5"><i class="bi bi-calendar-check me-2"></i>Day-by-day plans</h2>
+      <p class="mb-0">See itineraries, estimated costs and packing lists on each trek.</p></div></div>
+    <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm">
+      <h2 class="h5"><i class="bi bi-heart me-2"></i>Save your favourites</h2>
+      <p class="mb-0">Log in and keep a <a href="{% url 'wishlist' %}">wishlist</a> of treks.</p></div></div>
+    <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm">
+      <h2 class="h5"><i class="bi bi-question-circle me-2"></i>Questions?</h2>
+      <p class="mb-0">Read the <a href="{% url 'faq' %}">FAQ</a> or <a href="{% url 'contact' %}">contact us</a>.</p></div></div>
   </div>
 </section>
 
@@ -57,4 +74,5 @@
   <div id="latest-posts" class="row g-4"></div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/home.js' %}"></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/home.js' %}"></script>
+<script src="{% static 'js/typing.js' %}"></script>{% endblock %}

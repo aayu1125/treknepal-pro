@@ -8,5 +8,9 @@ urlpatterns = [
     path("treks/<slug:slug>/", views.trek_detail, name="trek-detail"),
     path("blog/", views.BlogListView.as_view(), name="blog-list"),
     path("blog/<slug:slug>/", views.post_detail, name="post-detail"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
+    path("faq/", views.faq, name="faq"),
+    path("wishlist/", views.wishlist, name="wishlist"),
     path("login/", views.LoginView.as_view(), name="login"),
 ]

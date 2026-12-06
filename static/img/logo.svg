@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="TrekNepal logo">
+  <circle cx="94" cy="17" r="9" fill="#f0b429"/>
+  <path d="M4 58 30 25 48 46 36 58Z" fill="#34566a"/>
+  <path d="M72 58 90 34 116 58Z" fill="#34566a"/>
+  <path d="M22 58 60 6 98 58Z" fill="#12232e"/>
+  <path d="M60 18C52 28 70 31 59 41c-9 8-5 11-15 17h14c2-7 17-9 15-18-2-7-18-6-13-22Z" fill="#fff"/>
+  <path d="M3 68c22-10 40-6 59-1s34 6 55-5c-17 16-36 17-57 11S22 63 3 68Z" fill="#1b6b7b"/>
+</svg>

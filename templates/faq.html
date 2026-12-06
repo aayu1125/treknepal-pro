@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Trekking questions and answers | TrekNepal{% endblock %}
+{% block description %}Common questions about trekking in Nepal: seasons, fitness, altitude and packing.{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1 class="h2 mb-3">Frequently asked questions</h1>
+  {% if faqs %}
+    <div class="accordion" id="faq-list">
+      {% for item in faqs %}
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ item.id }}">{{ item.question }}</button>
+          </h2>
+          <div id="faq{{ item.id }}" class="accordion-collapse collapse" data-bs-parent="#faq-list">
+            <div class="accordion-body">{{ item.answer|linebreaks }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No questions yet.</p>
+  {% endif %}
+  <p class="mt-4">Still unsure? <a href="{% url 'contact' %}">Send us a message</a>.</p>
+</section>
+{% endblock %}

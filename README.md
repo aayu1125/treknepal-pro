@@ -5,6 +5,8 @@ Visitors browse trekking routes and blog posts, logged-in users rate treks and c
 
 - **Treks:** region, difficulty, duration, altitude, best season, a map, search, filters and sorting
 - **Reviews:** 1 to 5 stars and a comment, one review per user per trek
+- **Planning:** day-by-day itinerary, estimated cost, packing list and photo gallery for treks
+- **More:** wishlist, About, Contact and FAQ pages
 - **Blog:** categories, tags, photos, a rich text editor, draft/published status, and comments that staff approve
 
 ## Technologies
@@ -96,13 +98,17 @@ Base URL: `/api/v1/`. Reading is public. Writing needs a JWT: `Authorization: Be
 | GET | `/posts/{slug}/comments/` | Approved comments | Anyone |
 | POST | `/posts/{slug}/comments/` | Add a comment (waits for approval) | Logged in |
 | PATCH / DELETE | `/comments/{id}/` | Edit or delete a comment | Owner or staff |
+| GET / POST | `/wishlist/` | My saved treks, or save one (`{"trek": "slug"}`) | Logged in |
+| DELETE | `/wishlist/{id}/` | Remove a saved trek | Owner |
 
 ## Database
 
 - **Locally:** SQLite (`db.sqlite3`), the same as in class. Nothing to set up.
 - **Production:** set `DATABASE_URL` to a PostgreSQL address. The settings pick it up automatically.
 
-Models: **Trek** and **Review** in the `treks` app; **Category**, **Post** and **Comment** in the `blog` app. Users are Django's built-in `User`, created by staff in the admin.
+Models: **Trek** and **Review** in the `treks` app; **Category**, **Post** and **Comment** in the `blog` app. The extra features add **TrekDay**, **TrekPhoto** and **Wishlist** (`treks`) and **ContactMessage** and **FAQ** (`pages`). Users are Django's built-in `User`, created by staff in the admin.
+
+Itineraries and prices added by `seed` are sample examples, not booking information.
 
 ## Environment variables
 
@@ -225,6 +231,22 @@ The mountain illustrations in `static/img/` (except `hero.jpg`) were drawn for t
 ### DRF browsable API
 
 ![DRF browsable API](screenshots/browsable-api.png)
+
+### About page
+
+![About page](screenshots/about.png)
+
+### Contact page
+
+![Contact page](screenshots/contact.png)
+
+### FAQ page
+
+![FAQ page](screenshots/faq.png)
+
+### Wishlist
+
+![Wishlist](screenshots/wishlist.png)
 
 ### Swagger docs
 

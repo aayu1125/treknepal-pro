@@ -1,0 +1,75 @@
+{% load static %}
+<!-- Small top header. Replace --- with real details when you have them. -->
+<div class="topbar">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <ul class="topbar-info">
+      <li>Company Reg. No: ---</li>
+      <li>Nepal Tourism License: ---</li>
+      <li>Phone: ---</li>
+    </ul>
+    <div class="topbar-social">
+      <!-- WhatsApp and TikTok are demo icons without a link -->
+      <span title="WhatsApp (demo)"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
+      <a href="https://www.facebook.com/ipdka.dkr" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.instagram.com/kitsune_hades/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <span title="TikTok (demo)"><i class="bi bi-tiktok" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</div>
+
+<!-- Main header -->
+<nav class="navbar navbar-expand-lg navbar-light site-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="66" height="44">
+      <span class="brand-text">TrekNepal<small>Trails &amp; Stories</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item mega">
+          <a class="nav-link" href="{% url 'trek-list' %}">Trekking <i class="bi bi-chevron-down small"></i></a>
+          {% regroup menu_treks by region as menu_regions %}
+          {% if menu_regions %}
+          <div class="mega-panel">
+            <div class="mega-title">Regions</div>
+            <ul class="mega-regions">
+              {% for region in menu_regions %}
+              <li class="mega-region{% if forloop.first %} active{% endif %}">
+                <a class="mega-region-link" href="{% url 'trek-list' %}?region={{ region.grouper|urlencode }}">
+                  <span>{{ region.grouper }} Region</span>
+                  <span><span class="badge rounded-pill text-bg-light border">{{ region.list|length }}</span> <i class="bi bi-chevron-right"></i></span>
+                </a>
+                <div class="mega-treks">
+                  <div class="mega-list">
+                    {% for trek in region.list %}
+                    <a href="/treks/{{ trek.slug }}/">
+                      <span>{{ trek.name }}<small>{{ trek.get_difficulty_display }} &middot; {{ trek.max_altitude_m }} m</small></span>
+                      <em>{{ trek.duration_days }} Days</em>
+                    </a>
+                    {% endfor %}
+                  </div>
+                  <div class="mega-foot">
+                    <span><strong>{{ region.grouper }} Region</strong> &middot; {{ region.list|length }} trek{{ region.list|length|pluralize }}</span>
+                    <a class="btn btn-dark-ink btn-sm" href="{% url 'trek-list' %}?region={{ region.grouper|urlencode }}">Explore {{ region.grouper }} Region <i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'blog-list' %}">Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'faq' %}">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+        <div id="auth-nav" class="d-flex align-items-center gap-2"></div>
+        <a class="btn btn-dark-ink" href="{% url 'contact' %}">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us | TrekNepal{% endblock %}
+{% block description %}Who we are, what TrekNepal offers and the tools used to build it.{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="row g-4 g-lg-5 align-items-center">
+    <div class="col-lg-6 fade-up">
+      <p class="eyebrow">About Us</p>
+      <h1>Helping you choose the right trail in Nepal</h1>
+      <p class="lead">TrekNepal brings routes, hiker ratings and trail stories together in one place.</p>
+      <p>Choosing a trek is easier when you can compare days, altitude, difficulty and season side by side. That is why we built TrekNepal.</p>
+      <p>This is a student project made with Django. It is not a booking company.</p>
+      <a class="btn btn-dark-ink" href="{% url 'trek-list' %}">See all treks <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="col-lg-6">
+      <figure class="about-photo">
+        <img src="{% static 'img/hero.jpg' %}" alt="Snow-capped Himalayan peak in golden evening light">
+        <figcaption><strong>Plan your walk before you go.</strong><span><i class="bi bi-geo-alt"></i> Nepal Himalaya</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="fact-grid mt-4">
+    <div><i class="bi bi-signpost-split"></i><span><small>Treks listed</small>{{ numbers.total }}</span></div>
+    <div><i class="bi bi-map"></i><span><small>Regions</small>{{ region_count }}</span></div>
+    <div><i class="bi bi-triangle"></i><span><small>Highest point</small>{% if numbers.highest %}{{ numbers.highest }} m{% else %}-{% endif %}</span></div>
+    <div><i class="bi bi-clock"></i><span><small>Trek length</small>{% if numbers.total %}{{ numbers.shortest }} to {{ numbers.longest }} days{% else %}-{% endif %}</span></div>
+    <div><i class="bi bi-journal-text"></i><span><small>Blog posts</small>{{ post_count }}</span></div>
+    <div><i class="bi bi-calendar-check"></i><span><small>Popular seasons</small>Spring and autumn</span></div>
+  </div>
+
+  <h2 class="h3 mt-5 mb-3">What you can do</h2>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm lift">
+      <h3 class="h5"><i class="bi bi-map me-2"></i>Plan</h3>
+      <p class="mb-0">Read day-by-day itineraries, estimated costs and packing lists.</p></div></div>
+    <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm lift">
+      <h3 class="h5"><i class="bi bi-star me-2"></i>Compare</h3>
+      <p class="mb-0">Filter by region and difficulty, and sort by hiker rating.</p></div></div>
+    <div class="col-md-4"><div class="card card-body h-100 border-0 shadow-sm lift">
+      <h3 class="h5"><i class="bi bi-heart me-2"></i>Save and share</h3>
+      <p class="mb-0">Keep a wishlist, review treks and comment on stories.</p></div></div>
+  </div>
+
+  <h2 class="h3 mt-5">Built with</h2>
+  <p>Python, Django, Django REST Framework, JWT login, Bootstrap 5, JavaScript, SQLite (PostgreSQL in production), Jazzmin and Swagger.</p>
+  <a class="btn btn-flag" href="{% url 'contact' %}">Contact us</a>
+</section>
+{% endblock %}

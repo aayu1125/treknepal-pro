@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Contact | TrekNepal{% endblock %}
+{% block description %}Send a question about a trek to the TrekNepal team.{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <h1 class="h2">Contact us</h1>
+      <p class="text-muted">Ask a question about a trek or tell us what to add.</p>
+      {% if sent %}<div class="alert alert-success" role="alert">Thank you! Your message has been sent.</div>{% endif %}
+      <form method="post" action="{% url 'contact' %}" class="card card-body border-0 shadow-sm">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors|join:" " }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-flag">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -14,7 +14,9 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 
 from blog.models import Category, Comment, Post
-from treks.models import Review, Trek
+from pages.models import FAQ
+from treks.models import Review, Trek, TrekDay, TrekPhoto
+from treks.sample_data import FAQS, GALLERY, ITINERARIES, PACKING, PRICES
 
 TREKS = [
     dict(name="Poon Hill Trek", latitude=28.4, longitude=83.6833, region="Annapurna", difficulty="easy", duration_days=4,
@@ -119,6 +121,7 @@ class Command(BaseCommand):
             trek, _ = Trek.objects.get_or_create(name=data["name"], defaults=data)
             add_photo(trek, trek.slug)
         self.stdout.write(f"Treks: {Trek.objects.count()}")
+        self._extras()
 
         for name in CATEGORIES:
             Category.objects.get_or_create(name=name)
@@ -139,6 +142,29 @@ class Command(BaseCommand):
 
         if settings.DEBUG:
             self._demo_activity(User)
+
+    def _extras(self):
+        """Cost, packing list, itinerary, gallery and FAQ. Never overwrites your own edits."""
+        for trek in Trek.objects.filter(name__in=PRICES):
+            if trek.price_usd is None:
+                trek.price_usd = PRICES[trek.name]
+            if not trek.packing_list:
+                trek.packing_list = PACKING
+            trek.save()
+            if not trek.days.exists():
+                for number, title in enumerate(ITINERARIES[trek.name], start=1):
+                    TrekDay.objects.create(trek=trek, day_number=number, title=title)
+
+        for trek_name, file_name, caption in GALLERY:
+            trek = Trek.objects.filter(name=trek_name).first()
+            path = PHOTO_FOLDER / file_name
+            if trek and path.exists() and not trek.photos.exists():
+                with open(path, "rb") as f:
+                    TrekPhoto.objects.create(trek=trek, caption=caption, image=File(f, name=file_name))
+
+        for order, (question, answer) in enumerate(FAQS, start=1):
+            FAQ.objects.get_or_create(question=question, defaults={"answer": answer, "order": order})
+        self.stdout.write(f"Itinerary days: {TrekDay.objects.count()}, FAQs: {FAQ.objects.count()}")
 
     def _demo_activity(self, User):
         """Demo hikers with sample reviews and comments (local development only)."""

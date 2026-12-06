@@ -1,0 +1,45 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-lg-4">
+        <div class="footer-brand"><img src="{% static 'img/logo-light.svg' %}" alt="" width="60" height="40" class="me-2">TrekNepal</div>
+        <p class="mb-2">Trekking routes, honest ratings and trail stories from Nepal.</p>
+        <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>Nepal</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'trek-list' %}">All treks</a></li>
+          <li><a href="{% url 'blog-list' %}">Blog</a></li>
+          <li><a href="{% url 'wishlist' %}">My wishlist</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-title">Regions</h2>
+        <ul class="list-unstyled">
+          <li><a href="/treks/?region=Annapurna">Annapurna</a></li>
+          <li><a href="/treks/?region=Everest">Everest</a></li>
+          <li><a href="/treks/?region=Langtang">Langtang</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-title">Help</h2>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'faq' %}">FAQ</a></li>
+          <li><a href="{% url 'contact' %}">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-title">Developers</h2>
+        <ul class="list-unstyled">
+          <li><a href="/swagger/">API docs</a></li>
+          <li><a href="https://github.com/aayu1125/treknepal" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr>
+    <p class="mb-0 small">&copy; {% now "Y" %} TrekNepal. Built with Django, Django REST Framework and Bootstrap 5.</p>
+  </div>
+</footer>
